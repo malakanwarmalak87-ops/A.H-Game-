@@ -1,0 +1,8 @@
+{
+  "name": "Remix Malik Game",
+  "description": "An immersive and entertaining gaming experience designed for players of all skill levels.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

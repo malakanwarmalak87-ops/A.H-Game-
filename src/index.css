@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-royal-bg: #0b1120;
+  --color-royal-surface: #131c31;
+  --color-royal-border: #28354f;
+  --color-royal-gold: #d4a349;
+  --color-royal-gold-soft: #e7c47d;
+  --color-parchment: #f6f0e2;
+  --color-parchment-deep: #e8dec5;
+  --color-ink: #1e2430;
+  --color-ink-muted: #525b6d;
+  --color-court-emerald: #248060;
+  --color-court-crimson: #b63d3d;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-royal-bg);
+    color: #f3efe6;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.parchment-surface {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(196, 174, 128, 0.28), transparent 50%),
+    linear-gradient(170deg, #faf5e9 0%, #f1e8d2 100%);
+}
+
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes seal-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.18) rotate(-8deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.96) rotate(-5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-5deg);
+  }
+}
+
+@keyframes meter-alert {
+  0%, 100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-card-enter {
+  animation: card-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-seal-stamp {
+  animation: seal-stamp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-meter-alert {
+  animation: meter-alert 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-enter,
+  .animate-fade-up,
+  .animate-seal-stamp,
+  .animate-meter-alert {
+    animation: none !important;
+    transition: none !important;
+  }
+}
